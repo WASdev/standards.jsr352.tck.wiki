@@ -1,0 +1,24 @@
+= SE TCK
+
+== Documentation
+The official 1.0 https://java.net/projects/jbatch/downloads/download/jsr352-tck-reference-guide.pdf[TCK Reference Guide] is a PDF in the TCK zip.  
+
+Within the zip it's at path:  _doc/jsr352-tck-reference-guide.pdf_
+
+=== Latest expected results for the TestNG portion of the TCK.  
+
+ [testng] ===============================================
+ [testng] JSR352 TCK SE
+ [testng] Total tests run: 152, Failures: 0, Skips: 0
+ [testng] ===============================================
+
+=== Expected results for earlier TCK versions
+
+See https://github.com/WASdev/standards.jsr352.tck/wiki/1.0_SE_TCK_ChangeHistory[1.0_SE_TCK_ChangeHistory] for detailed history regarding updates/fixes/changes to the TCK after the final release. 
+
+== SigTest
+Note there is also a SigTest portion as described in the TCK guide, not further described here.
+
+=== Download
+https://java.net/projects/jbatch/downloads/download/jsr352-tck-1.0.zip[Most recent 1.0 TCK zip]
+
