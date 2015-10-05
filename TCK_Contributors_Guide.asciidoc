@@ -1,7 +1,7 @@
 = Guide for contributing a new TCK test (at least an outline of a guide)
 
 == Some Basic Test Structure
-* The typical test method begins by submitting a job via JobOperator#start.   
+* The typical test method begins by submitting a job via *JobOperator#start*.   
 ** There is no order of execution assumed among the tests, so to do pretty much anything requires a job to have run within the test method.
 
 * In general, the validation logic (i.e. the check for success/failure) is either performed:
@@ -16,7 +16,11 @@
 
 == What files make up a single test?
 . First, the TestNG test method
-..  @Test-methods 
+* Annotated with @Test (imported from *org.testng.annotations*)
+* Also annotated with  *@org.junit.Test*
+* Using 
+
+== Checklist
  a *com.ibm.jbatch.tck.tests* 
 
 , @Test annotations
