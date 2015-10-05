@@ -4,7 +4,7 @@
 * The typical test method begins by submitting a job via *JobOperator#start*.   
 ** There is no order of execution assumed among the tests, so to do pretty much anything requires a job to have run within the test method.
 
-* In general, the validation logic (i.e. the check for success/failure) is either performed:
+* In general, the assertion / validation logic (i.e. the check for success/failure) is either performed:
 
 ** within the TestNG test method at various points within the sequence of calls to the job repository (i.e. to *JobOperator*).     
 ** *OR* within the job execution (i.e. within the batch artifacts themselves)
@@ -12,29 +12,35 @@
 
 * The tests use the *JobOperatorBridge* utility provided by the TCK in order to encapsulate the waiting for "termination" (i.e. waiting for *COMPLETED*, *FAILED*, or *STOPPED*).
 
-* Any test with any sort of wait introducing a timing dependency will include a specific, well-documented system property for each individual wait, in each individual test, to allow the executor to tune for his particular implementation and environment.  A hopefully well-chosen default value will be hard-coded as well.  
+* Some tests have waits which introduce a timing dependency.  I.e. because batch jobs execute asynchronously (and because the *stop* operation is asynchronous), there is a chance that a conforming implementation will fail a given test because of a timing issue (e.g. job completed before it could be stopped). We deal with this by including a specific, well-documented system property for each such individual wait, in each individual test, to allow the executor to tune for his particular implementation and environment.  A default value will be hard-coded as well.  
 
 == What files make up a single test?
 . First, the TestNG test method
 * Annotated with @Test (imported from *org.testng.annotations*)
 * Also annotated with  *@org.junit.Test*
-* Using 
+* Logging with *org.testng.Reporter*
+* Using the TCK utility: *com.ibm.jbatch.tck.utils.JobOperatorBridge*
+* *NEW:* Add new @TCKTest annotation mapping back to spec 
+** The existing 1.0 tests don't include this yet but would like to add at some point if we can get to it
+* Referring to one or more jobs (by JSL name)
+. Second, the JSL (job definition XML)
+* Refers to one or more batch artifacts mostly by a short name (i.e. not the fully-qualified class name) for @ref value.
+** This value will be the CDI bean name, i.e. the value of the @Named annotation on the artifact ( or the equivalent default if @Named is omitted).
+** there will be a corresponding entry for each @ref value in batch.xml
+* I believe each JSL lives in its own file in *com.ibm.jbatch.tck/src/main/resources/META-INF/batch-jobs*.  At one point we were generating some but I think we removed that.
+. Third, the batch artifacts (the readers, writers, batchlets, listeners, etc. implementing/extending the Batch API).
+* All have a package like *com.ibm.jbatch.tck.artifacts.**
+* At one time there was a thought to group more generic artifacts that can be reused across many different tests into like *com.ibm.jbatch.tck.artifacts.reusable* as opposed to those tied to a specific one or two tests which would live in *com.ibm.jbatch.tck.artifacts.specialized*.  
+** Some remnants of this remains, but you can see we've not been too organized and have also since created some new child packages like  *com.ibm.jbatch.tck.artifacts.chunkartifacts*.
+* In some cases, there are somewhat clear "mappings" in naming conventions/patterns such that you can understand what artifacts are used in which jobs (JSLs).  In general though, this is not a super-easy task and requires some custom digging.
 
-== Checklist
- a *com.ibm.jbatch.tck.tests* 
-
-, @Test annotations
-  - logging
-  - bridge, 
-  - waiter
-  - annotation
-  - timeout (if necessary)
-* JSL
-* artifacts (impls of JSR 352)
-  com.ibm.jbatch.tck.artifacts
-
-* batch.xml
-* update TestNG suite (if necessary)
-* Maven
-* bugzilla
-* RI/spec
+== Checklist for new test
+. Add test method, JSL, artifacts
+. Update batch.xml 
+* *TODO*: explain
+. Update TestNG suite XML (if necessary)
+* *TODO*: explain
+. Verify with RI? 
+* *TODO*: explain
+. Update spec buzilla?
+* *TODO*: Just trying to sketch out a process, nothing is needed at this point.
