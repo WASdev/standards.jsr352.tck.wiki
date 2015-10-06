@@ -1,4 +1,4 @@
-= SE TCK
+= 1.0 SE TCK
 
 == Documentation
 The official 1.0 https://java.net/projects/jbatch/downloads/download/jsr352-tck-reference-guide.pdf[TCK Reference Guide] is a PDF in the TCK zip.  
