@@ -17,11 +17,6 @@
 == What files make up a single test?
 . First, the TestNG test method
 * Annotated with @Test (imported from *org.testng.annotations*)
-* Also annotated with  *@org.junit.Test*
-* Logging with *org.testng.Reporter*
-* Using the TCK utility: *com.ibm.jbatch.tck.utils.JobOperatorBridge*
-* *NEW:* Add new @TCKTest annotation mapping back to spec 
-** The existing 1.0 tests don't include this yet but would like to add at some point if we can get to it
 * Referring to one or more jobs (by JSL name)
 . Second, the JSL (job definition XML)
 * Refers to one or more batch artifacts mostly by a short name (i.e. not the fully-qualified class name) for @ref value.
@@ -35,7 +30,27 @@
 * In some cases, there are somewhat clear "mappings" in naming conventions/patterns such that you can understand what artifacts are used in which jobs (JSLs).  In general though, this is not a super-easy task and requires some custom digging.
 
 == Checklist for new test
+. Add new test class if necessary
+* Follow other class' examples and add methods: 
+[source,java]
+	private static void handleException(String methodName, Exception e)
+	public void setup(String[] args, Properties props)
+	public void  cleanup()
+	public void beforeTest()
+	public void afterTest() 
+
 . Add test method, JSL, artifacts
+* Annotate with both TestNG *@Test* and *@org.junit.Test*
+* Log with *org.testng.Reporter*
+* Instead of using something typical like JUnit Assert, use the custom (provided in this TCK) assertion util:  *com.ibm.jbatch.tck.utils.AssertionUtils*
+** E.g. *AssertionUtils#assertWithMessage*
+* Use the TCK utility: *com.ibm.jbatch.tck.utils.JobOperatorBridge* which itself waits for termination on start and restart
+* Define a *String METHOD* corresponding to test method name, e.g.:
+[source,java]
+	public void testSplitFlowContextPropagation() throws Exception {
+     	  String METHOD = "testSplitFlowContextPropagation";
+* *NEW:* Add new @TCKTest annotation mapping back to spec 
+** The existing 1.0 tests don't include this yet but would like to add at some point if we can get to it
 . Update batch.xml 
 * *TODO*: explain
 . Update TestNG suite XML (if necessary)
