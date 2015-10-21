@@ -24,6 +24,15 @@ This is basically the same form factor as the existing SE TCK zip (expanded to i
 In addition to providing testing of the various RI and TCK modules, this also serves as a sample for how other modules might consume the TCK
 to test their own implementations against the TestNG portion of the TCK.
 
+**CDI**:  By default the RI will use CDI artifact loading / injection, as you'll see if you look at***...CONTAINER_ARTIFACT_FACTORY_SERVICE*** within **default.tck.exec.properties**:
+```
+$ cat com.ibm.jbatch.tck.exec/default.tck.exec.properties
+...
+com.ibm.jbatch.spi.ServiceRegistry.CONTAINER_ARTIFACT_FACTORY_SERVICE=com.ibm.jbatch.container.services.impl.WeldSEBatchArtifactFactoryImpl
+...
+```
+More info on roles of the various properties files below.
+
 #### TestNG Suite definition in XML
 The Maven execution will use the **maven-failsafe-plugin** to execute the TestNG suite definition at location **com.ibm.jbatch.tck.exec/testng.suite.xml**.  
 If this file is not already present then the suite definition at [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/testng/jsr352-tck-impl-SE-suite.xml), which configures the full
@@ -39,6 +48,14 @@ The [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/testng/jsr352-tck-impl-SE-
 Again, in addition to providing testing of the RI and the TCK distribution, this also serves as a sample for how other modules might consume the
 official TCK zip distribution and use the Ant scripts to test their own implementations against the TestNG and SigTest portions of the TCK.
 
+**Not using CDI**:  By default the RI will **NOT** use CDI artifact loading / injection, as you'll see if you look at ***...CONTAINER_ARTIFACT_FACTORY_SERVICE*** within **tck.execution.for.ri.properties**:
+```
+$ cat com.ibm.jbatch.tck.dist.exec/tck.execution.for.ri.properties
+...
+jvm.options=-Dcom.ibm.jbatch.spi.ServiceRegistry.BATCH_THREADPOOL_SERVICE=com.ibm.jbatch.container.services.impl.GrowableThreadPoolServiceImpl -Dcom.ibm.jbatch.spi.ServiceRegistry.J2SE_MODE=true -Dcom.ibm.jbatch.spi.ServiceRegistry.CONTAINER_ARTIFACT_FACTORY_SERVICE=com.ibm.jbatch.container.services.impl.DelegatingBatchArtifactFactoryImpl
+...
+```
+More info on roles of the various properties files below.
 
 ## TCK properties files explained
 
@@ -64,3 +81,7 @@ However, we don't have to worry about using properties to point to paths and JAR
 
 The execution actually runs against the **test.properties** file, which is ignored in the Git
 repo, though **default.tck.exec.properties** is committed into Git and will be copied into place as **test.properties** if one isn't present.
+
+
+
+
