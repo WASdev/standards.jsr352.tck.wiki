@@ -40,7 +40,7 @@ This suite XML file comes from the com.ibm.jbatch.tck artifact and is unpacked d
 
 ##### Running a subset of the full suite for easier debugging
 For easier debugging, note that a subset of the full TCK suite can be executed using the TestNG suite definition mentioned above.
-The [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/src/main/resources/testng/jsr352-tck-impl-SE-suite.xml) file has a helpful, commented-out example of how to run a subset of the full suite.
+The suite XML file has a helpful, commented-out example of how to run a subset of the full suite.
 
 ### com.ibm.jbatch.tck.dist.exec
 
