@@ -34,13 +34,13 @@ com.ibm.jbatch.spi.ServiceRegistry.CONTAINER_ARTIFACT_FACTORY_SERVICE=com.ibm.jb
 More info on roles of the various properties files below.
 
 #### TestNG Suite definition in XML
-The Maven execution will use the **maven-failsafe-plugin** to execute the TestNG suite definition at location **com.ibm.jbatch.tck.exec/testng.suite.xml**.  
-If this file is not already present then the suite definition at [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/testng/jsr352-tck-impl-SE-suite.xml), which configures the full
-TestNG portion of the SE TCK, will be copied into this location so that **maven-failsafe-plugin** will be (unofficially) executing the full TestNG portion of the SE TCK.
+The Maven execution will use the **maven-failsafe-plugin** to execute the TestNG suite definition at location **com.ibm.jbatch.tck.exec/target/test-classes/testng/jsr352-tck-impl-SE-suite.xml**.  
+
+This suite XML file comes from the com.ibm.jbatch.tck artifact and is unpacked during the Maven build.
 
 ##### Running a subset of the full suite for easier debugging
 For easier debugging, note that a subset of the full TCK suite can be executed using the TestNG suite definition mentioned above.
-The [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/testng/jsr352-tck-impl-SE-suite.xml) file has a helpful, commented-out example of how to run a subset of the full suite.
+The [jsr352-tck-impl-SE-suite.xml](com.ibm.jbatch.tck/src/main/resources/testng/jsr352-tck-impl-SE-suite.xml) file has a helpful, commented-out example of how to run a subset of the full suite.
 
 ### com.ibm.jbatch.tck.dist.exec
 
